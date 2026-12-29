@@ -73,8 +73,14 @@ input[type=file]{width:100%;font-size:13px;color:#ddd}
  <div class="top">
   <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
   <div class="brand">KSR <span>Video</span></div>
-  <div class="search"><input id="search" type="search" placeholder="वीडियो खोजें..." aria-label="वीडियो खोजें"><button id="searchBtn" aria-label="खोजें">⌕</button></div>
- </div>
+  <div class="search">
+  <input id="search" type="search" placeholder="वीडियो खोजें..." aria-label="वीडियो खोजें">
+  <button id="searchBtn" aria-label="खोजें">⌕</button>
+  <select id="languageSelect" aria-label="भाषा चुनें">
+    <option value="hi">हिंदी</option>
+    <option value="en">English</option>
+  </select>
+</div>
 </header>
 <div style="padding:10px 16px;background:#181818">
  <label for="categoryFilter">वीडियो की श्रेणी चुनें:</label>
