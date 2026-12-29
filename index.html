@@ -360,5 +360,118 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+<script>
+(function(){
+ const languageSelect=document.getElementById('languageSelect');
+
+ const words={
+ hi:{
+  search:'वीडियो खोजें...',category:'वीडियो की श्रेणी:',
+  welcome:'वीडियो देखें, अपनी दुनिया साझा करें',
+  intro:'KSR Video का शुरुआती नमूना। अभी वीडियो इसी मोबाइल/ब्राउज़र में चलेंगे—यह ऑनलाइन सार्वजनिक प्लेटफ़ॉर्म नहीं है।',
+  addVideo:'＋ अपना वीडियो जोड़ें',youtube:'▶ YouTube लिंक जोड़ें',
+  all:'सभी वीडियो',account:'अकाउंट / लॉगिन',
+  loginInfo:'वीडियो अपलोड करने के लिए अपना अकाउंट बनाओ या लॉगिन करो।',
+  email:'ईमेल *',password:'पासवर्ड *',login:'लॉगिन',
+  signup:'नया अकाउंट बनाएँ',logout:'लॉगआउट',
+  upload:'अपना वीडियो जोड़ें',
+  uploadInfo:'केवल अपना बनाया हुआ या अनुमति वाला वीडियो चुनें। सीमा: 50 MB और 1 मिनट। लॉगिन जरूरी है।',
+  videoName:'वीडियो का नाम *',description:'छोटा विवरण (वैकल्पिक)',
+  videoCategory:'वीडियो की श्रेणी *',choose:'श्रेणी चुनें',
+  file:'मोबाइल से वीडियो चुनें *',submit:'वीडियो जोड़ें',
+  cancel:'रद्द करें',youtubeTitle:'YouTube लिंक जोड़ें',
+  youtubeInfo:'YouTube वीडियो ऐप में एम्बेड होकर चलेगा। केवल साझा करने की अनुमति वाले वीडियो जोड़ें।',
+  youtubeLink:'YouTube लिंक *',addLink:'लिंक जोड़ें',
+  list:'आपके वीडियो',notice:'ज़रूरी बात: यह संस्करण Supabase Storage में वीडियो रखता है। सार्वजनिक bucket होने के कारण वीडियो का लिंक रखने वाला व्यक्ति उसे देख सकता है। किसी और का कॉपीराइट वाला वीडियो बिना अनुमति अपलोड न करें।'
+ },
+ en:{
+  search:'Search videos...',category:'Video category:',
+  welcome:'Watch videos, share your world',
+  intro:'An early sample of KSR Video. Videos currently play only in this mobile/browser. This is not a public online platform.',
+  addVideo:'＋ Add your video',youtube:'▶ Add YouTube link',
+  all:'All videos',account:'Account / Login',
+  loginInfo:'Create your account or log in to upload videos.',
+  email:'Email *',password:'Password *',login:'Login',
+  signup:'Create new account',logout:'Logout',
+  upload:'Add your video',
+  uploadInfo:'Select only videos you created or have permission to use. Limit: 50 MB and 1 minute. Login required.',
+  videoName:'Video title *',description:'Short description (optional)',
+  videoCategory:'Video category *',choose:'Select category',
+  file:'Select video from mobile *',submit:'Add video',
+  cancel:'Cancel',youtubeTitle:'Add YouTube link',
+  youtubeInfo:'YouTube videos will play embedded in the app. Only add videos you have permission to share.',
+  youtubeLink:'YouTube link *',addLink:'Add link',
+  list:'Your videos',notice:'Important: This version stores videos in Supabase Storage. Because the bucket is public, anyone with a video link can view it. Do not upload copyrighted videos without permission.'
+ }
+ };
+
+ function setText(selector,value){
+  const el=document.querySelector(selector);
+  if(el)el.textContent=value;
+ }
+ function changeLanguage(lang){
+  const w=words[lang]||words.hi;
+  setText('.welcome h1',w.welcome);
+  setText('.welcome p',w.intro);
+  setText('#openUpload',w.addVideo);
+  setText('#openYoutube',w.youtube);
+  setText('#showAll',w.all);
+  setText('#authBox h2',w.account);
+  setText('#authBox p.small',w.loginInfo);
+  setText('label[for="authEmail"]',w.email);
+  setText('label[for="authPassword"]',w.password);
+  setText('#signInBtn',w.login);
+  setText('#signUpBtn',w.signup);
+  setText('#signOutBtn',w.logout);
+  setText('#uploadBox h2',w.upload);
+  setText('#uploadBox p.small',w.uploadInfo);
+  setText('label[for="videoTitle"]',w.videoName);
+  setText('label[for="videoDesc"]',w.description);
+  setText('label[for="videoCategory"]',w.videoCategory);
+  setText('label[for="videoFile"]',w.file);
+  setText('#uploadForm button[type="submit"]',w.submit);
+  setText('#cancelUpload',w.cancel);
+  setText('#youtubeBox h2',w.youtubeTitle);
+  setText('#youtubeBox p.small',w.youtubeInfo);
+  setText('label[for="youtubeTitle"]',w.videoName);
+  setText('label[for="youtubeUrl"]',w.youtubeLink);
+  setText('label[for="youtubeCategory"]',w.videoCategory);
+  setText('#youtubeForm button[type="submit"]',w.addLink);
+  setText('#cancelYoutube',w.cancel);
+  setText('#listHeading',w.list);
+  setText('.notice',w.notice);
+
+  const search=document.getElementById('search');
+  if(search){
+   search.placeholder=w.search;
+   search.setAttribute('aria-label',w.search);
+  }
+  const categoryLabel=document.querySelector('label[for="categoryFilter"]');
+  if(categoryLabel)categoryLabel.textContent=w.category;
+
+  document.querySelectorAll('#categoryFilter option,#videoCategory option,#youtubeCategory option').forEach(option=>{
+   const names={
+    '':'All categories','कॉमेडी':'Comedy','गाँव':'Village',
+    'मनोरंजन':'Entertainment','शिक्षा':'Education',
+    'खेल':'Sports','व्लॉग':'Vlog','अन्य':'Other'
+   };
+   const hindi={
+    '':'सभी श्रेणियाँ','कॉमेडी':'कॉमेडी','गाँव':'गाँव के वीडियो',
+    'मनोरंजन':'मनोरंजन','शिक्षा':'शिक्षा',
+    'खेल':'खेल','व्लॉग':'व्लॉग','अन्य':'अन्य'
+   };
+   option.textContent=(lang==='en'?names:hindi)[option.value]||option.textContent;
+  });
+ }
+
+ const saved=localStorage.getItem('ksr-language')||'hi';
+ languageSelect.value=saved;
+ changeLanguage(saved);
+ languageSelect.addEventListener('change',function(){
+  localStorage.setItem('ksr-language',this.value);
+  changeLanguage(this.value);
+ });
+})();
+          </script>
 </body>
 </html>
