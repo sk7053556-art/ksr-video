@@ -375,7 +375,6 @@ if ("serviceWorker" in navigator) {
 <script>
 (function(){
  const languageSelect=document.getElementById('languageSelect');
-
  const words={
  hi:{
   search:'वीडियो खोजें...',category:'वीडियो की श्रेणी:',
@@ -416,7 +415,6 @@ if ("serviceWorker" in navigator) {
   list:'Your videos',notice:'Important: This version stores videos in Supabase Storage. Because the bucket is public, anyone with a video link can view it. Do not upload copyrighted videos without permission.'
  }
  };
-
  function setText(selector,value){
   const el=document.querySelector(selector);
   if(el)el.textContent=value;
@@ -452,7 +450,6 @@ if ("serviceWorker" in navigator) {
   setText('#cancelYoutube',w.cancel);
   setText('#listHeading',w.list);
   setText('.notice',w.notice);
-
   const search=document.getElementById('search');
   if(search){
    search.placeholder=w.search;
@@ -460,7 +457,6 @@ if ("serviceWorker" in navigator) {
   }
   const categoryLabel=document.querySelector('label[for="categoryFilter"]');
   if(categoryLabel)categoryLabel.textContent=w.category;
-
   document.querySelectorAll('#categoryFilter option,#videoCategory option,#youtubeCategory option').forEach(option=>{
    const names={
     '':'All categories','कॉमेडी':'Comedy','गाँव':'Village',
@@ -475,7 +471,6 @@ if ("serviceWorker" in navigator) {
    option.textContent=(lang==='en'?names:hindi)[option.value]||option.textContent;
   });
  }
-
  const saved=localStorage.getItem('ksr-language')||'hi';
  languageSelect.value=saved;
  changeLanguage(saved);
@@ -486,14 +481,12 @@ if ("serviceWorker" in navigator) {
 })();
  function openInstagramLink() {
   const url = document.getElementById('instagramUrl').value.trim();
-
-  if (!/^https:\/\/(www\.)?instagram\.com\//i.test(url)) {
+ if (!/^https:\/\/(www\.)?instagram\.com\//i.test(url)) {
     document.getElementById('instagramStatus').textContent =
       'सही Instagram लिंक डालें।';
     return;
   }
-
-  window.open(url, '_blank');
+ window.open(url, '_blank');
  }
           </script>
 </body>
