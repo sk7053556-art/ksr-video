@@ -168,6 +168,18 @@ input[type=file]{width:100%;font-size:13px;color:#ddd}
    <div class="rowbtn"><button class="btn primary" type="submit">लिंक जोड़ें</button><button class="btn secondary" type="button" id="cancelYoutube">रद्द करें</button></div>
   </form>
  </section>
+ <section class="uploadbox">
+  <h2>Instagram लिंक जोड़ें</h2>
+  <input
+    id="instagramUrl"
+    type="url"
+    placeholder="Instagram Reel का लिंक डालें"
+  >
+  <button type="button" onclick="openInstagramLink()">
+    Instagram खोलें
+  </button>
+  <div id="instagramStatus"></div>
+ </section>
  <div class="sectionhead"><h2 id="listHeading">आपके वीडियो</h2><span class="small" id="count">0 वीडियो</span></div>
  <section class="grid" id="videoGrid" aria-live="polite"></section>
  <div class="notice"><strong>ज़रूरी बात:</strong> यह संस्करण Supabase Storage में वीडियो रखता है। सार्वजनिक bucket होने के कारण वीडियो का लिंक रखने वाला व्यक्ति उसे देख सकता है। किसी और का कॉपीराइट वाला वीडियो बिना अनुमति अपलोड न करें।</div>
@@ -472,6 +484,17 @@ if ("serviceWorker" in navigator) {
   changeLanguage(this.value);
  });
 })();
+ function openInstagramLink() {
+  const url = document.getElementById('instagramUrl').value.trim();
+
+  if (!/^https:\/\/(www\.)?instagram\.com\//i.test(url)) {
+    document.getElementById('instagramStatus').textContent =
+      'सही Instagram लिंक डालें।';
+    return;
+  }
+
+  window.open(url, '_blank');
+ }
           </script>
 </body>
 </html>
